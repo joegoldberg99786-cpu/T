@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بحبك ليمور ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #ff4d79 0%, #c9184a 45%, #590d22 100%);
+      color: #fff0f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    /* Ambient floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -60px;
+      color: rgba(255, 214, 224, 0.75);
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 77, 121, 0.8));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(25px) rotate(12deg) scale(1.1);
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-25px) rotate(-12deg) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    /* Center glass card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 520px);
+      padding: 2.8rem 2rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 25px 60px rgba(89, 13, 34, 0.55), inset 0 0 30px rgba(255, 255, 255, 0.15);
+      text-align: center;
+    }
+
+    .big-heart {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: heartbeat 1.3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 117, 143, 0.95));
+      margin-bottom: 0.5rem;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.22); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      70% { transform: scale(1); }
+    }
+
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(255, 77, 121, 0.9), 0 0 35px rgba(255, 255, 255, 0.45);
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #ffe5ec;
+      margin-bottom: 1.6rem;
+      opacity: 0.95;
+    }
+
+    .message-box {
+      min-height: 84px;
+      padding: 1.1rem 1.3rem;
+      border-radius: 18px;
+      background: rgba(89, 13, 34, 0.35);
+      border: 1px solid rgba(255, 194, 209, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #fff0f3;
+      margin-bottom: 1.8rem;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .btn-love {
+      appearance: none;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #800f2f;
+      background: linear-gradient(135deg, #ffffff 0%, #ffccd5 100%);
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(89, 13, 34, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-love:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(89, 13, 34, 0.55);
+    }
+
+    .btn-love:active {
+      transform: scale(0.96);
+    }
+
+    .hint {
+      margin-top: 1.1rem;
+      font-size: 0.85rem;
+      color: #ffccd5;
+      opacity: 0.85;
+    }
+
+    /* Click burst hearts */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.6rem;
+      animation: burst 0.95s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <main class="card">
+    <div class="big-heart" aria-hidden="true">❤️</div>
+    <h1>بحبك ليمور</h1>
+    <p class="subtitle">كل دقة قلب بهي الصفحة إلك لحالك 💕</p>
+
+    <div class="message-box" id="messageBox">
+      وجودك بحياتي هو أحلى صدفة وأجمل نعمة صارت معي ✨
+    </div>
+
+    <button class="btn-love" id="loveBtn" type="button">
+      اكبسي لتشوفي رسالة حب 💌
+    </button>
+
+    <p class="hint">أو المس/ي أي مكان بالشاشة لتتطاير القلوب 💖</p>
+  </main>
+
+  <script>
+    const heartsBg = document.getElementById('heartsBg');
+    const messageBox = document.getElementById('messageBox');
+    const loveBtn = document.getElementById('loveBtn');
+
+    const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝', '🌹'];
+
+    const messages = [
+      'وجودك بحياتي هو أحلى صدفة وأجمل نعمة صارت معي ✨',
+      'بحبك ليمور.. أكتر من كل الكلام وأكتر من ما بتتخيلي ❤️',
+      'ضحكتك لحالها كفيلة تخلي كل يومي يصير أحلى وأهون 💕',
+      'أنتِ مو بس حبيبتي، أنتِ أماني وراحتي وأحلى جزء بقلبي 💗',
+      'كل ما شفتك أو فكرت فيكي، قلبي بيدق كأنها أول مرة 💓',
+      'لو عاد فيني الزمن ألف مرة، بكل مرة رح أختارك إنتِ يا ليمور 💝',
+      'عيونك وطن، وحكيك راحة، وقربك هو كل شي بتمناه بهالدنيا 🌹',
+      'رح ضل بحبك كل يوم أكتر من اليوم اللي قبله، للأبد ♾️❤️'
+    ];
+
+    let msgIndex = 0;
+
+    // Create ambient floating hearts
+    function spawnAmbientHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (16 + Math.random() * 28) + 'px';
+      const duration = 6 + Math.random() * 7;
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heartsBg.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, (duration + 2) * 1000);
+    }
+
+    for (let i = 0; i < 24; i++) {
+      setTimeout(spawnAmbientHeart, i * 250);
+    }
+    setInterval(spawnAmbientHeart, 450);
+
+    // Burst hearts on click / tap
+    function burstHearts(x, y, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 55 + Math.random() * 95;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', Math.sin(angle) * dist - 20 + 'px');
+        el.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      burstHearts(e.clientX, e.clientY, 10);
+    });
+
+    loveBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const rect = loveBtn.getBoundingClientRect();
+      burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+
+      msgIndex = (msgIndex + 1) % messages.length;
+      messageBox.style.opacity = '0';
+      messageBox.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        messageBox.textContent = messages[msgIndex];
+        messageBox.style.opacity = '1';
+        messageBox.style.transform = 'scale(1)';
+      }, 220);
+    });
+  </script>
+</body>
+</html>
